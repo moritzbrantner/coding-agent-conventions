@@ -25,3 +25,34 @@ describe("shared Renovate merge policy", () => {
     expect(policy.vulnerabilityAlerts.enabled).toBe(true);
   });
 });
+
+describe("verified Wasm CLI version tracking", () => {
+  const workflow = [
+    "      - uses: moritzbrantner/reusable-workflows/.github/actions/install-verified-wasm-cli@e60855ad67f3dad72c283c355d544d6d296241d7",
+    "        with:",
+    "          tool: wasm-bindgen",
+    '          version: "0.2.129"',
+    "      - uses: moritzbrantner/reusable-workflows/.github/actions/install-verified-wasm-cli@e60855ad67f3dad72c283c355d544d6d296241d7",
+    "        with:",
+    "          tool: wasm-pack",
+    '          version: "0.14.0"',
+  ].join("\n");
+
+  const extract = (depName: string) => {
+    const manager = policy.customManagers.find((entry) => entry.depNameTemplate === depName);
+    expect(manager).toBeDefined();
+    // Renovate's named groups use the same syntax as JavaScript's.
+    const pattern = new RegExp(manager!.matchStrings[0], "g");
+    return [...workflow.matchAll(pattern)].map((match) => match.groups?.currentValue);
+  };
+
+  it("reads the wasm-bindgen CLI input as the wasm-bindgen-cli crate so it joins the wasm-bindgen group", () => {
+    expect(extract("wasm-bindgen-cli")).toEqual(["0.2.129"]);
+    const group = policy.packageRules.find((rule) => rule.groupName === "wasm-bindgen");
+    expect(group?.matchPackageNames).toContain("wasm-bindgen-cli");
+  });
+
+  it("reads the wasm-pack input", () => {
+    expect(extract("wasm-pack")).toEqual(["0.14.0"]);
+  });
+});
