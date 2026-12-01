@@ -7,6 +7,7 @@
   "automerge": true,
   "automergeType": "pr",
   "platformAutomerge": false,
+  "rebaseWhen": "behind-base-branch",
   "major": {
     "dependencyDashboardApproval": true,
     "automerge": false
@@ -15,6 +16,29 @@
     "enabled": true
   },
   "packageRules": [
+    {
+      "description": "Toolchain majors (language runtimes, their images and version files, mise tools and GitHub Actions) are proposed without Dashboard approval so toolchains stay on latest (owner decision 2026-12-01); they still need an explicit owner merge.",
+      "matchUpdateTypes": ["major"],
+      "matchManagers": ["github-actions", "mise", "nvm", "bun-version", "pyenv"],
+      "dependencyDashboardApproval": false,
+      "automerge": false
+    },
+    {
+      "description": "Same as above for language-runtime container images and version pins detected by other managers.",
+      "matchUpdateTypes": ["major"],
+      "matchDepNames": [
+        "node",
+        "rust",
+        "python",
+        "oven/bun",
+        "golang",
+        "eclipse-temurin",
+        "denoland/deno",
+        "/^docker\\.io/library/(node|rust|python|golang)$/"
+      ],
+      "dependencyDashboardApproval": false,
+      "automerge": false
+    },
     {
       "description": "Group routine npm and Bun minor and patch upgrades into a single bounded check",
       "matchManagers": ["npm", "bun"],
@@ -52,6 +76,12 @@
         "@moritzbrantner/i18n"
       ],
       "matchUpdateTypes": ["digest"],
+      "enabled": false
+    },
+    {
+      "description": "@moritzbrantner packages are consumed as git commit pins and are intentionally not published to npm (owner decision); npm lookups for the scope only produce 'Package lookup failures' warnings.",
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["@moritzbrantner/**"],
       "enabled": false
     }
   ],

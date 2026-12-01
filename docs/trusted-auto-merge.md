@@ -40,7 +40,7 @@ The goal is not to replace verification with optimism. The goal is to make verif
 
 Repositories graduate individually for general unattended pull-request merging. Foundation/validation rollout can happen broadly, but general auto-merge is enabled only after the repository satisfies the trusted bar. Critical infrastructure and repositories with unusual release, hardware, local-source, or stacked-PR boundaries may deliberately remain on guarded/manual integration even when ordinary repositories have graduated.
 
-Renovate is governed separately by the shared dependency-update policy. With tests required and platform-native automerge disabled, Renovate may merge its dependency-update pull requests only after it observes successful repository checks; major updates require owner approval in the Dependency Dashboard before PR creation and an explicit owner merge after validation, including GitHub Actions majors.
+Renovate is governed separately by the shared dependency-update policy. With tests required and platform-native automerge disabled, Renovate may merge its dependency-update pull requests only after it observes successful repository checks; major updates require owner approval in the Dependency Dashboard before PR creation and an explicit owner merge after validation. Toolchain majors (language runtimes and their images or version files, mise tools, and GitHub Actions) skip the Dashboard approval so toolchains stay on latest, but still require the explicit owner merge. Renovate rebases its branches whenever they fall behind the base branch, so an up-to-date requirement cannot leave a green PR waiting indefinitely.
 
 ## GitHub-native dependency-update auto-merge
 

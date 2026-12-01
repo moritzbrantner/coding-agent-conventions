@@ -96,7 +96,8 @@
 - Use Renovate as the canonical routine dependency-update engine for repositories adopting these conventions.
 - Keep the shared Renovate policy in this repository's `default.json`; consumer repositories should normally contain only a small `renovate.json` extending `github>moritzbrantner/coding-agent-conventions` plus narrow repository-specific exceptions when genuinely required.
 - Keep dependency-update policy in conventions and installation/scaffolding behavior in coding tooling; do not duplicate the policy across repository templates or consumers.
-- Ordinary dependency updates run on the shared cadence and limits and automerge only after Renovate sees successful repository checks. Repositories without successful checks remain unmerged, and major updates still require explicit Dependency Dashboard approval.
+- Ordinary dependency updates run on the shared cadence and limits and automerge only after Renovate sees successful repository checks. Repositories without successful checks remain unmerged, and major updates still require explicit Dependency Dashboard approval, except toolchain majors, which are proposed without approval but still need an explicit owner merge.
+- Do not push commits to Renovate branches. Renovate stops managing a branch that someone else has edited, so it no longer rebases or updates that branch and the pull request stalls. Fix the cause on the base branch or in a separate pull request and let Renovate rebase.
 - Keep GitHub dependency/vulnerability detection available, but do not run overlapping Dependabot version-update PRs after a repository has migrated to Renovate. Existing Dependabot updater configuration must be migrated explicitly rather than deleted implicitly by tooling.
 
 ## DEP-016 — Choose distribution by source ownership
