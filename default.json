@@ -52,6 +52,12 @@
       "groupName": "Rust minor and patch dependencies"
     },
     {
+      "description": "moenarch-* crates depend on each other through caret ranges and must move together; one PR per crate splits the graph across versions (owner decision 2026-12-01).",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["moenarch-*"],
+      "groupName": "moenarch crates"
+    },
+    {
       "description": "web-sys and js-sys require the exact wasm-bindgen release they were published with; bumping them separately breaks the build, so the wasm-bindgen crate family and CLI always move together.",
       "matchPackageNames": [
         "wasm-bindgen",
