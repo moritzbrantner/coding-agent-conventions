@@ -55,6 +55,36 @@
       "enabled": false
     }
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The install-verified-wasm-cli action takes the wasm-bindgen CLI version as a workflow input that no built-in manager reads. Track it as the wasm-bindgen-cli crate so it joins the wasm-bindgen group: the CLI must equal the wasm-bindgen crate version, or the Wasm build fails with a schema mismatch.",
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/",
+        "/(^|/)action\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "tool:\\s*[\"']?wasm-bindgen[\"']?\\s+version:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?"
+      ],
+      "depNameTemplate": "wasm-bindgen-cli",
+      "datasourceTemplate": "crate",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Track the wasm-pack version passed to the install-verified-wasm-cli action.",
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/",
+        "/(^|/)action\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "tool:\\s*[\"']?wasm-pack[\"']?\\s+version:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?"
+      ],
+      "depNameTemplate": "wasm-pack",
+      "datasourceTemplate": "crate",
+      "versioningTemplate": "semver"
+    }
+  ],
   "schedule": ["* 0-6 * * *"],
   "lockFileMaintenance": {
     "enabled": true
