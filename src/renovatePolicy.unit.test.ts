@@ -7,14 +7,29 @@ describe("shared Renovate merge policy", () => {
       dependencyDashboardApproval: true,
       automerge: false,
     });
+    const appliesToMajor = (rule: (typeof policy.packageRules)[number]) =>
+      !rule.matchUpdateTypes || rule.matchUpdateTypes.includes("major");
     expect(
       policy.packageRules.filter(
-        (rule) =>
-          (!rule.matchUpdateTypes || rule.matchUpdateTypes.includes("major")) &&
-          (("automerge" in rule && rule.automerge === true) ||
-            ("dependencyDashboardApproval" in rule && rule.dependencyDashboardApproval === false)),
+        (rule) => appliesToMajor(rule) && "automerge" in rule && rule.automerge === true,
       ),
     ).toEqual([]);
+  });
+
+  it("exempts only toolchain majors from Dashboard approval, never from the owner merge", () => {
+    const toolchainManagers = new Set(["github-actions", "mise", "nvm", "bun-version", "pyenv"]);
+    const exempt = policy.packageRules.filter(
+      (rule) => "dependencyDashboardApproval" in rule && rule.dependencyDashboardApproval === false,
+    );
+    expect(exempt.length).toBeGreaterThan(0);
+    for (const rule of exempt) {
+      expect(rule.matchUpdateTypes).toEqual(["major"]);
+      expect("automerge" in rule && rule.automerge).toBe(false);
+      const managers = "matchManagers" in rule ? rule.matchManagers : undefined;
+      const depNames = "matchDepNames" in rule ? rule.matchDepNames : undefined;
+      expect(Boolean(managers) !== Boolean(depNames)).toBe(true);
+      if (managers) expect(managers.every((m) => toolchainManagers.has(m))).toBe(true);
+    }
   });
 
   it("keeps ordinary updates eligible without opting unprotected consumers into native merging", () => {
