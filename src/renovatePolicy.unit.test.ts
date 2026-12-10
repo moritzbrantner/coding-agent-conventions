@@ -41,6 +41,30 @@ describe("shared Renovate merge policy", () => {
   });
 });
 
+describe("weekly CI and digest batching", () => {
+  it("keeps all digest updates in one manager-independent weekly group", () => {
+    const group = policy.packageRules.find((rule) => rule.groupName === "digest updates");
+    expect(group).toMatchObject({
+      matchUpdateTypes: ["digest"],
+      schedule: ["* 0-6 * * 1"],
+    });
+    expect(group).not.toHaveProperty("matchManagers");
+  });
+
+  it("batches routine GitHub Actions updates without including majors or splitting digest updates", () => {
+    const group = policy.packageRules.find((rule) => rule.groupName === "GitHub Actions");
+    expect(group).toMatchObject({
+      matchManagers: ["github-actions"],
+      matchUpdateTypes: ["minor", "patch", "pin", "pinDigest"],
+      schedule: ["* 0-6 * * 1"],
+    });
+    expect(policy.schedule).toEqual(["* 0-6 * * *"]);
+    expect(policy.rebaseWhen).toBe("behind-base-branch");
+    expect(policy.lockFileMaintenance.enabled).toBe(true);
+    expect(policy.vulnerabilityAlerts.enabled).toBe(true);
+  });
+});
+
 describe("verified Wasm CLI version tracking", () => {
   const workflow = [
     "      - uses: moritzbrantner/reusable-workflows/.github/actions/install-verified-wasm-cli@e60855ad67f3dad72c283c355d544d6d296241d7",
