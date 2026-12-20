@@ -91,7 +91,10 @@ These are repository-layout defaults, not requirements that every repository cre
 
 ## REPO-019 — Update documentation with the behavior it describes
 
-- A change that alters documented behavior, commands, boundaries, or vocabulary updates the affected `README.md`, `CONTEXT.md`, `AGENTS.md`, or `docs/` in the same change.
+- Before completing an implementation change, review affected documentation, including applicable `AGENTS.md`, `CLAUDE.md`, `README.md`, `CONTEXT.md`, and linked specifications and instructions. Keep documented behavior, commands, boundaries, vocabulary, and navigation aligned with the resulting implementation in the same change.
+- Replace or delete superseded instructions, obsolete implementation descriptions, and redundant prose; do not merely append new guidance beside old guidance or relocate redundant material to another required read. Keep agent instructions concise and single-sourced (`REPO-022`).
+- Preserve required decision history, evidence, and still-supported contracts. If superseded material must remain, identify it as historical or non-authoritative and link to its current replacement; do not let it govern new work.
+- Ask the owner how to reconcile affected documentation when the change would supersede an owner-approved decision or when intended policy, behavior, or scope is unclear. Routine factual corrections and removal of verified redundant text need no approval; do not silently reinterpret owner intent.
 
 ## REPO-020 — Record consequential decisions with the change
 

@@ -70,9 +70,17 @@
       "groupName": "wasm-bindgen"
     },
     {
+      "description": "Batch routine GitHub Actions version and pin updates weekly; digest updates retain the existing cross-manager group (owner decision 2026-10-29).",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest"],
+      "groupName": "GitHub Actions",
+      "schedule": ["* 0-6 * * 1"]
+    },
+    {
       "description": "Group all digest updates into one PR. Crates and packages from one git repository must move together: one PR per crate split a repository across two revisions and broke builds (owner decision 2026-10-21).",
       "matchUpdateTypes": ["digest"],
-      "groupName": "digest updates"
+      "groupName": "digest updates",
+      "schedule": ["* 0-6 * * 1"]
     },
     {
       "description": "Packages consumed as commit pins on publish branches (input-bindings dist/<package>, platform-packages dist/i18n, the settings browser distribution): digest updates follow the default branch, whose commits are not installable packages.",
