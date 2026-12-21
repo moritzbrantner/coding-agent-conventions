@@ -83,11 +83,12 @@
       "schedule": ["* 0-6 * * 1"]
     },
     {
-      "description": "Packages consumed as commit pins on publish branches (input-bindings dist/<package>, platform-packages dist/i18n, the settings browser distribution): digest updates follow the default branch, whose commits are not installable packages.",
+      "description": "Packages consumed as commit pins on publish branches (input-bindings dist/<package>, platform-packages dist/i18n, 3d-lab dist/three-d-renderer, the settings browser distribution): digest updates follow the default branch, whose commits are not installable packages.",
       "matchDepNames": [
         "/^@moritzbrantner/input-bindings(-.+)?$/",
         "@moritzbrantner/settings-browser",
-        "@moritzbrantner/i18n"
+        "@moritzbrantner/i18n",
+        "@moritzbrantner/three-d-renderer"
       ],
       "matchUpdateTypes": ["digest"],
       "enabled": false
