@@ -86,7 +86,7 @@ These are repository-layout defaults, not requirements that every repository cre
 ## REPO-018 — Track the current shared convention authority
 
 - Consumer repositories select applicable `coding-agent-conventions` modules but do not pin the shared convention repository to a commit, tag, or historical snapshot.
-- Resolve selected modules from the current shared convention authority before implementation and validation. Local managed files may be used as a cache, but they must not make an older policy revision authoritative.
+- Resolve selected modules from the current shared convention authority before implementation and validation. Commit only the selection in `conventions.json`, not a copy of the rules (`.conventions/`, `conventions.lock.json`). Where a copy remains, the current source wins over it.
 - If a current convention exposes an incompatibility or validation failure, repair the consumer or record a narrow repository-local exception with the reason; do not freeze the consumer on an older convention revision.
 
 ## REPO-019 — Update documentation with the behavior it describes

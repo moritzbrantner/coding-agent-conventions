@@ -43,7 +43,7 @@ The Pages build also publishes real static JSON endpoints that do not require br
 - `rules.json` — stable rule IDs with titles, source paths, documentation routes, and registry module ownership;
 - `routes.json` — the human-readable Pages routes.
 
-These are read-only distribution views. Consumer repositories select the modules they need, while the current shared convention source remains authoritative; a local snapshot is only a managed cache.
+These are read-only distribution views. Consumer repositories select the modules they need, while the current shared convention source remains authoritative.
 
 ## Authoring structure
 
@@ -84,7 +84,7 @@ Rules should live at the highest scope where they are actually true. Do not repe
 
 `registry/registry.json` is the distribution view of this repository. It groups the authoring sources into coherent modules such as `base`, `typescript`, `react`, `nextjs`, `rust`, `postgres`, and `playwright` without duplicating rule text.
 
-Consumer repositories explicitly install only what they need, similar to a source registry:
+Consumer repositories explicitly select only what they need:
 
 ```sh
 coding-tooling conventions init
@@ -92,19 +92,9 @@ coding-tooling conventions add react testing-library vitest
 coding-tooling conventions check
 ```
 
-The installer writes `conventions.json` for the human-owned module selection and may materialize `.conventions/` plus `conventions.lock.json` as a local managed cache. That cache is not a policy version pin: the selected modules are always interpreted against the current shared convention source.
+This writes `conventions.json`, the human-owned module selection, and nothing else. `coding-tooling` always applies the selected modules from the current source, and `check` confirms that the selection resolves. If current policy exposes a repository incompatibility, fix the repository or record a narrow repository-local exception.
 
-Use:
-
-```sh
-coding-tooling conventions check
-coding-tooling conventions diff
-coding-tooling conventions update
-```
-
-`check` verifies the integrity of the local managed cache; it does not make that cache authoritative or prove freshness. Resolve the selected modules from the current shared source before implementation and validation. `diff` previews the current-source delta, and `update` refreshes the cache. If current policy exposes a repository incompatibility, fix the repository or record a narrow repository-local exception instead of freezing an older convention revision.
-
-Installed `.conventions/` files are managed snapshots, not local forks. Repository-specific additions and exceptions belong in `AGENTS.md` or another explicit local policy file.
+Do not commit a copy of the rules. Where a repository still has `.conventions/` and `conventions.lock.json`, delete both. Repository-specific additions and exceptions belong in `AGENTS.md` or another explicit local policy file.
 
 ## Composition
 
