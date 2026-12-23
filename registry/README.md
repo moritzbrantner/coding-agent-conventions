@@ -6,7 +6,7 @@ The authoring source remains the existing `principles/`, `conventions/`, and `te
 
 ## Consumer model
 
-Consumer repositories install only the modules they need:
+Consumer repositories select only the modules they need:
 
 ```sh
 coding-tooling conventions init
@@ -14,9 +14,9 @@ coding-tooling conventions add react testing-library vitest
 coding-tooling conventions check
 ```
 
-Installation vendors managed snapshots into `.conventions/` and records the selected modules and source revision in `conventions.json` and `conventions.lock.json`.
+The selection is recorded in `conventions.json`. The rules are not copied: `coding-tooling` reads the selected modules from the current source.
 
-Installed convention snapshots are managed files. Repository-specific additions and exceptions belong in `AGENTS.md` or another explicitly local policy document rather than edits to `.conventions/`.
+Repository-specific additions and exceptions belong in `AGENTS.md` or another explicitly local policy document.
 
 ## Companion tooling configuration
 
