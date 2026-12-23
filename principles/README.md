@@ -105,3 +105,12 @@
 - Keep measuring: report size and performance on every change. When a feature regresses them, land the feature and file a focused optimization issue with the measurements, instead of shrinking the feature or holding it.
 - Correctness gates stay blocking. Oracle parity checks (e.g. physics-engine vs Rapier, render-engine vs Bevy) define correctness, not speed; they keep failing a change that diverges.
 - Owner decision 2026-10-31 (maps#268), approved for all experimental repositories.
+
+## PRINCIPLE-016 — Design for reuse from the start
+
+- Build reusable solutions by default, even when the request names only one example.
+- Before implementing, identify the underlying problem and a materially different next use case. Design the first implementation so both use the same entry point, core logic and validation.
+- Reuse existing tools and contracts. Keep case-specific choices in data, configuration or small, replaceable strategies; adding a related case should not require copying the workflow or rebuilding its foundations.
+- Exercise the shared path on both cases where feasible, document how to extend it and state any unverified limits.
+- Avoid speculative frameworks.
+- Exception: deliver a one-off, proof of concept or minimal prototype only when the owner explicitly requests that scope.
