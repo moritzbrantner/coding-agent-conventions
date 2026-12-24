@@ -29,7 +29,7 @@
   - **Busy** (1-minute load at or above the core count): leave tests and lints to CI, and do not wait for the load to drop.
   - **Room:** the focused tests and lints of the change are fine. Whole suites stay in CI.
   - **Urgent** (something is broken for users, or someone is waiting for the answer): run the one test that answers it, also on a busy machine.
-- Independent of load, run a test locally to reproduce a CI failure, or when CI cannot cover the risk (GPU, a private repository whose CI runs locally, no CI job for the change, or a merge or push that deploys, publishes or migrates data). Write tests as usual; CI runs them.
+- The point is to skip runs that are expected to pass, not to leave failures alone. At any load, run a failing test or the test being worked on by name and fix it. Also run a test locally when CI cannot cover the risk (GPU, a private repository whose CI runs locally, no CI job for the change, or a merge or push that deploys, publishes or migrates data). Write tests as usual; CI runs them.
 - A repository's list of checks or definition of done states what must be green before merging. A green CI run satisfies it; it does not ask for a local run.
 - Where nothing blocks a merge while checks are missing or running, wait for the checks before merging. Pushing early never means merging early.
 - Before/after comparisons, timing sweeps, repeated renders and films need a request or a performance claim to support. Then use the smallest sample that answers the question.
