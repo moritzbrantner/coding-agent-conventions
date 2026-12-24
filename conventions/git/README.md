@@ -11,7 +11,7 @@
 ## GIT-003 — Use tiered local hooks without duplicating validation logic
 
 - Pre-commit runs only very fast deterministic checks such as format checks, linting, schema/config validation, forbidden-pattern checks, and secret scanning.
-- Pre-push runs broader affected-scope checks such as typechecking and focused unit/integration tests.
+- Pre-push hooks, where a repository has one, run only cheap affected-scope checks such as typechecking the changed package. They do not run a test suite that CI runs on the same push.
 - Full-repository, E2E, benchmark, compatibility, and release verification remain explicit broader tiers rather than making every commit expensive.
 - Hooks invoke the same canonical repository capabilities used by humans, agents, and CI; do not implement a second copy of validation logic inside hook scripts.
 
@@ -24,6 +24,10 @@
 ## GIT-005 — Use repository checks as reported by GitHub
 
 - Run relevant code checks through the repository's normal local or GitHub CI paths. Do not add a second exact-head validation workflow, receipt, or runner-identity check solely to re-prove GitHub's check association.
+- Push early and let CI validate. Where GitHub CI covers the change, run the formatter and the one narrowest check that shows the change works, then push, open the PR and request merge-when-ready. Fix what CI reports instead of predicting it locally.
+- Do not run workspace-wide suites or lints, whole asset or Blender test directories, or CI's own jobs locally before a push, and do not repeat local checks after a clean rebase or merge. Run more only to reproduce a CI failure, or when CI cannot cover the risk (GPU, a private repository whose CI runs locally, or a merge or push that deploys, publishes or migrates data).
+- Where nothing blocks a merge while checks are missing or running, wait for the checks before merging. Pushing early never means merging early.
+- Before/after comparisons, timing sweeps, repeated renders and films need a request or a performance claim to support. Then use the smallest sample that answers the question.
 - For a merge, use GitHub's current pull-request status and required checks. A merge precondition may guard against a concurrent head change; it does not require rerunning the validation suite.
 - Release artifacts may retain source and artifact identities when those identities are part of their delivery contract.
 
