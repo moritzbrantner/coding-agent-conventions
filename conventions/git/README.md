@@ -24,8 +24,9 @@
 ## GIT-005 — Use repository checks as reported by GitHub
 
 - Run relevant code checks through the repository's normal local or GitHub CI paths. Do not add a second exact-head validation workflow, receipt, or runner-identity check solely to re-prove GitHub's check association.
-- Push early and let CI validate. Where GitHub CI covers the change, run the formatter and the one narrowest check that shows the change works, then push, open the PR and request merge-when-ready. Fix what CI reports instead of predicting it locally.
-- Do not run workspace-wide suites or lints, whole asset or Blender test directories, or CI's own jobs locally before a push, and do not repeat local checks after a clean rebase or merge. Run more only to reproduce a CI failure, or when CI cannot cover the risk (GPU, a private repository whose CI runs locally, or a merge or push that deploys, publishes or migrates data).
+- Push early and let CI validate. Where GitHub CI covers the change, run the formatter, make sure the change compiles or type-checks, then push, open the PR and request merge-when-ready. Fix what CI reports instead of predicting it locally.
+- Do not run tests or lints locally. Run one only to reproduce a CI failure, or when CI cannot cover the risk (GPU, a private repository whose CI runs locally, no CI job for the change, or a merge or push that deploys, publishes or migrates data). Write tests as usual; CI runs them.
+- A repository's list of checks or definition of done states what must be green before merging. A green CI run satisfies it; it does not ask for a local run.
 - Where nothing blocks a merge while checks are missing or running, wait for the checks before merging. Pushing early never means merging early.
 - Before/after comparisons, timing sweeps, repeated renders and films need a request or a performance claim to support. Then use the smallest sample that answers the question.
 - For a merge, use GitHub's current pull-request status and required checks. A merge precondition may guard against a concurrent head change; it does not require rerunning the validation suite.
