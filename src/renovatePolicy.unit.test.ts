@@ -65,6 +65,47 @@ describe("weekly CI and digest batching", () => {
   });
 });
 
+describe("packages pinned to commits on publish branches", () => {
+  // The npm name in package.json on each dist/* branch, read 2026-12-31.
+  const published = [
+    "@moritzbrantner/ui", // ui dist/ui
+    "@moenarch/editor-core", // editor-core dist/editor-core
+    "@moritzbrantner/analysis-workbench", // platform-packages dist/analysis-workbench
+    "@moritzbrantner/i18n", // platform-packages dist/i18n
+    "@moritzbrantner/graph-editor", // graph-editor dist/graph-editor
+    "react-render-budget", // react-render-budget dist/react-render-budget
+    "@moritzbrantner/input-bindings", // input-bindings dist/input-bindings
+    "@moritzbrantner/input-bindings-react",
+    "@moritzbrantner/input-bindings-runtime",
+    "@moritzbrantner/input-bindings-web",
+    "@moritzbrantner/three-d-renderer", // 3d-lab dist/three-d-renderer
+    "@moritzbrantner/game-audio", // game-audio dist/game-audio
+    "@moritzbrantner/three-lighting", // render-engine dist/three-lighting
+  ];
+  const rule = policy.packageRules.find(
+    (entry) => entry.enabled === false && entry.matchUpdateTypes?.includes("digest"),
+  );
+  // Renovate reads a pattern between slashes as a regular expression and any other as a name.
+  const matches = (name: string) =>
+    (rule?.matchDepNames ?? []).some((pattern) =>
+      pattern.startsWith("/") && pattern.endsWith("/")
+        ? new RegExp(pattern.slice(1, -1)).test(name)
+        : pattern === name,
+    );
+
+  it("disables digest updates for every package published on a dist branch", () => {
+    expect(published.filter((name) => !matches(name))).toEqual([]);
+  });
+
+  it("matches the dependency name, because the package name of a github: pin is its repository", () => {
+    expect(rule).not.toHaveProperty("matchPackageNames");
+  });
+
+  it("leaves packages that are installable from their default branch on digest updates", () => {
+    expect(["@moritzbrantner/charts", "@moritzbrantner/tables"].filter(matches)).toEqual([]);
+  });
+});
+
 describe("verified Wasm CLI version tracking", () => {
   const workflow = [
     "      - uses: moritzbrantner/reusable-workflows/.github/actions/install-verified-wasm-cli@e60855ad67f3dad72c283c355d544d6d296241d7",

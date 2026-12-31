@@ -83,12 +83,19 @@
       "schedule": ["* 0-6 * * 1"]
     },
     {
-      "description": "Packages consumed as commit pins on publish branches (input-bindings dist/<package>, platform-packages dist/i18n, 3d-lab dist/three-d-renderer, the settings browser distribution): digest updates follow the default branch, whose commits are not installable packages.",
+      "description": "Packages consumed as commit pins on publish branches (input-bindings dist/<package>, platform-packages dist/i18n and dist/analysis-workbench, 3d-lab dist/three-d-renderer, ui dist/ui, editor-core dist/editor-core, graph-editor dist/graph-editor, react-render-budget dist/react-render-budget, game-audio dist/game-audio, render-engine dist/three-lighting, the settings browser distribution): digest updates follow the default branch, whose commits are not installable packages. Match by matchDepNames: for a github: dependency Renovate's packageName is the repository (moritzbrantner/ui), so matchPackageNames never matches the npm name.",
       "matchDepNames": [
         "/^@moritzbrantner/input-bindings(-.+)?$/",
         "@moritzbrantner/settings-browser",
         "@moritzbrantner/i18n",
-        "@moritzbrantner/three-d-renderer"
+        "@moritzbrantner/analysis-workbench",
+        "@moritzbrantner/three-d-renderer",
+        "@moritzbrantner/ui",
+        "@moenarch/editor-core",
+        "@moritzbrantner/graph-editor",
+        "react-render-budget",
+        "@moritzbrantner/game-audio",
+        "@moritzbrantner/three-lighting"
       ],
       "matchUpdateTypes": ["digest"],
       "enabled": false
